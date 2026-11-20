@@ -17,16 +17,22 @@ const WATCHED = [
   ]),
 ];
 
-function snapshot() {
-  return Promise.all(
+async function snapshot() {
+  const texts = await Promise.all(
     WATCHED.map(async (path) => {
       const res = await fetch(chrome.runtime.getURL(path), { cache: "no-store" });
       return res.text();
     })
   );
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texts.join("\0")));
+  return { manifest: texts[0], hash: btoa(String.fromCharCode(...new Uint8Array(digest))) };
 }
 
-let baseline;
+// The baseline lives in session storage, not in a variable: Chrome stops
+// this worker after 30 s without a ping (while every Twitch tab is hidden,
+// behind the editor say), and a restarted worker would otherwise take the
+// files already edited as its baseline and miss the change. Session storage
+// survives the worker and is cleared when the extension reloads.
 let checking = false;
 
 async function check() {
@@ -34,11 +40,12 @@ async function check() {
   checking = true;
   try {
     const current = await snapshot();
-    if (!baseline) {
-      baseline = current;
-    } else if (current.some((text, i) => text !== baseline[i])) {
+    const { rsDevBaseline } = await chrome.storage.session.get("rsDevBaseline");
+    if (!rsDevBaseline) {
+      await chrome.storage.session.set({ rsDevBaseline: current.hash });
+    } else if (current.hash !== rsDevBaseline) {
       // A broken manifest would leave the extension disabled: wait for a valid one.
-      JSON.parse(current[0]);
+      JSON.parse(current.manifest);
       chrome.runtime.reload();
     }
   } catch {

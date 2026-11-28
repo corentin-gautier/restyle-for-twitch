@@ -18,8 +18,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Restyle for Twitch: Twitch, with the noise turned down">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f4f3ee" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e0f0c" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#111110">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,205 +47,146 @@
   ]
 }
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c8f031'/%3E%3Cpath d='M7 8h5v16H7z' fill='%23111210' opacity='.45'/%3E%3Cpath d='M14 8h11v9H14z' fill='%23111210'/%3E%3Cpath d='M14 19h11v5H14z' fill='%23111210' opacity='.45'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c8f031'/%3E%3Cpath d='M7 8h5v16H7z' fill='%23111110' opacity='.45'/%3E%3Cpath d='M14 8h11v9H14z' fill='%23111110'/%3E%3Cpath d='M14 19h11v5H14z' fill='%23111110' opacity='.45'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://corentingautier.dev/design-system/ds.css">
 <style>
-  :root {
-    --bg: #f4f3ee;
-    --surface: #fbfaf6;
-    --text: #111210;
-    --muted: #55584f;
-    --border: #c9c9be;
-    --accent: #c8f031;
-    --on-accent: #111210;
-    --accent-text: #3f6212;
-    --code-bg: #e8e7df;
-    --screen: #111210;
-    --marker: linear-gradient(transparent 60%, var(--accent) 60% 92%, transparent 92%);
-    --marker-ink: currentColor;
-    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-    --rule: 1.5px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0e0f0c;
-      --surface: #171914;
-      --text: #eeefe6;
-      --muted: #a4a798;
-      --border: #33352d;
-      --accent-text: #c8f031;
-      --code-bg: #1f211b;
-      --screen: #191b15;
-      --marker: none;
-      --marker-ink: var(--accent);
-    }
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 16px/1.6 var(--sans);
-  }
-  a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-  a:hover { background: var(--accent); color: var(--on-accent); }
-  a:focus-visible, summary:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  /* This site's own pieces, on top of the design system (ds.css) */
+  main :not(pre) > code { padding: 0.1em 0.3em; border: 1px solid var(--line-strong); border-radius: 3px; overflow-wrap: anywhere; }
 
-  header.top { border-bottom: var(--rule) solid var(--text); }
-  header.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-block: 14px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; }
-  .brand:hover { background: none; color: inherit; }
-  .brand svg { flex-shrink: 0; }
-  nav { display: flex; gap: 18px; font: 13px var(--mono); }
-  nav a { text-decoration: none; }
+  .hero { position: relative; padding-top: clamp(3rem, calc(6.7 * var(--vw)), 6rem); }
+  .hero__waves { position: absolute; top: 2.5rem; right: 0; width: min(54%, 45rem); height: auto; aspect-ratio: 720 / 500; }
+  .hero__title { position: relative; }
+  .hero__title > span { display: block; }
+  .hero__kicker { display: block; margin-bottom: 1.25rem; color: var(--muted); font: var(--t-tag)/1.5 var(--mono); letter-spacing: 0.02em; }
+  .hero__text { position: relative; margin-top: 2rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
 
-  .hero { padding: clamp(48px, 9vw, 96px) 0 56px; }
-  .hero h1 { margin: 0 0 24px; font-size: clamp(38px, 7.4vw, 76px); font-weight: 700; line-height: 0.98; letter-spacing: -0.04em; text-wrap: balance; }
-  .hero h1 .kicker { display: block; margin-bottom: 20px; color: var(--muted); font: 500 13px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
-  .hero h1 em { background: var(--marker); color: var(--marker-ink); font-style: normal; font-weight: 300; }
-  .hero p { margin: 0 0 32px; max-width: 60ch; font-size: 19px; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn { display: inline-block; padding: 13px 22px; border: var(--rule) solid var(--text); color: var(--text); font-weight: 600; line-height: 1.2; text-decoration: none; }
-  .btn::after { content: " →"; content: " →" / ""; font-family: var(--mono); }
-  .btn.primary { background: var(--text); color: var(--bg); }
-  .btn:hover, .btn.primary:hover { background: var(--accent); color: var(--on-accent); }
-
-  .index { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--rule); margin: 0; padding: var(--rule); list-style: none; background: var(--text); }
-  .index a { display: block; height: 100%; padding: 16px 18px; background: var(--bg); color: inherit; text-decoration: none; }
-  .index a:hover { background: var(--accent); color: var(--on-accent); }
-  .index strong { display: block; letter-spacing: -0.01em; }
-  .index span { font-size: 14px; color: var(--muted); }
-  .index a:hover span { color: inherit; }
-
-  main { counter-reset: section; }
-  section { padding: 72px 0 0; counter-increment: section; }
-  h2 { margin: 0 0 12px; font-size: clamp(30px, 4.8vw, 46px); font-weight: 700; line-height: 1; letter-spacing: -0.04em; text-wrap: balance; }
-  h2::before { content: counter(section, decimal-leading-zero); content: counter(section, decimal-leading-zero) / ""; display: block; margin-bottom: 18px; color: var(--accent-text); font: 500 13px/1 var(--mono); letter-spacing: 0.08em; }
-  h2 + p { margin-top: 0; color: var(--muted); font-size: 18px; }
-
-  .feature { display: grid; grid-template-columns: minmax(0, 1fr) 282px; gap: 32px; align-items: start; padding: 32px 0; border-top: var(--rule) solid var(--text); scroll-margin-top: 16px; }
-  .feature.text-only { grid-template-columns: minmax(0, 1fr); }
-  .feature:first-of-type { margin-top: 32px; }
-  .feature h3 { margin: 12px 0 8px; font-size: 24px; line-height: 1.15; letter-spacing: -0.03em; }
-  .feature p, .feature ul { margin: 0 0 12px; max-width: 62ch; }
-  .feature ul { padding-left: 20px; }
-  .feature li { margin-bottom: 6px; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; font: 500 11.5px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
-  .tag { padding: 2px 8px; border: 1px solid currentColor; }
-  .tag.auto { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
-  .where { font: 13px/1.5 var(--mono); color: var(--muted); }
-  figure { margin: 0; }
-  figure img { display: block; width: 100%; height: auto; border: var(--rule) solid var(--text); background: #fff; }
-
-  code, kbd { font: 0.875em/1.5 var(--mono); }
-  :not(pre) > code, kbd { padding: 2px 5px; background: var(--code-bg); overflow-wrap: anywhere; }
-  pre { margin: 0 0 12px; padding: 16px 18px; background: var(--screen); color: #eeefe6; overflow-x: auto; }
-  pre code { font-size: 13.5px; }
-
-  .steps { margin: 32px 0 0; padding: 0; list-style: none; counter-reset: step; }
-  .steps > li { position: relative; padding: 0 0 20px 48px; counter-increment: step; }
-  .steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 28px; height: 28px; background: var(--accent); color: var(--on-accent); font: 600 13px/28px var(--mono); text-align: center; }
-  .steps p { margin: 0 0 10px; }
-  .faq { margin-top: 32px; border-top: var(--rule) solid var(--text); }
-  .faq h3 { margin: 24px 0 8px; font-size: 20px; line-height: 1.2; letter-spacing: -0.02em; }
-  .faq p { margin: 0; max-width: 62ch; }
-  .note { margin: 0; padding: 14px 16px; border-left: 4px solid var(--accent); background: var(--surface); }
-
-  .support { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px 24px; align-items: center; margin: 40px 0 0; padding: 20px 24px; background: var(--accent); color: var(--on-accent); }
-  .support p { margin: 0; max-width: 60ch; }
-  .support a:not(.btn):hover { background: var(--on-accent); color: var(--accent); }
-  .support .btn { border-color: var(--on-accent); background: var(--on-accent); color: var(--accent); white-space: nowrap; }
-  .support .btn:hover { background: none; color: var(--on-accent); }
-  .support .btn:focus-visible { outline-color: var(--on-accent); }
-
-  footer { margin-top: 80px; padding: 24px 0 40px; border-top: var(--rule) solid var(--text); font: 12.5px/1.6 var(--mono); color: var(--muted); }
-  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-
-  .shot { margin: 0 0 8px; }
-  .shot img { background: var(--screen); }
-  .compare { --pos: 50%; }
-  .compare__pages { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-  .compare__pages button { padding: 6px 12px; border: var(--rule) solid var(--text); background: none; color: var(--text); font: 500 12px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
-  .compare__pages button:hover, .compare__pages button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-  .compare__pages button:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
-  .compare__frame { position: relative; border: var(--rule) solid var(--text); background: var(--screen); overflow: hidden; }
-  .compare__frame img { border: 0; }
+  /* Before/after slider */
+  .compare { --pos: 50%; margin-top: clamp(3rem, calc(5 * var(--vw)), 4.5rem); }
+  .compare__pages { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-bottom: 0.75rem; }
+  .compare__pages button { padding: 0.45rem 0.6rem 0.4rem; border: 1px solid var(--line-strong); border-radius: 3px; background: none; color: var(--fg); font: 500 0.6875rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+  .compare__pages button:hover { border-color: var(--accent); }
+  .compare__pages button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+  .compare__frame { position: relative; overflow: hidden; }
+  .compare__frame img { width: 100%; }
   .compare__before { position: absolute; inset: 0; height: 100%; object-fit: cover; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
-  .compare__handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: var(--accent); pointer-events: none; }
-  .compare__handle::after { content: "↔"; position: absolute; top: 50%; left: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px; background: var(--accent); color: var(--on-accent); font: 600 16px/36px var(--mono); text-align: center; }
-  .compare__label { position: absolute; top: 12px; padding: 2px 8px; background: var(--accent); color: var(--on-accent); font: 500 11.5px/1.6 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; pointer-events: none; }
-  .compare__label--before { left: 12px; }
-  .compare__label--after { right: 12px; }
+  .compare__handle { position: absolute; inset-block: 0; left: var(--pos); width: 2px; margin-left: -1px; background: var(--accent); pointer-events: none; }
+  .compare__handle::after { content: "↔"; position: absolute; top: 50%; left: 50%; width: 2.25rem; height: 2.25rem; margin: -1.125rem 0 0 -1.125rem; background: var(--accent); color: var(--on-accent); font: 600 1rem/2.25rem var(--mono); text-align: center; }
+  .compare__label { position: absolute; top: 0.75rem; padding: 0.3rem 0.45rem 0.25rem; background: var(--accent); color: var(--on-accent); font: 500 0.6875rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; pointer-events: none; }
+  .compare__label--before { left: 0.75rem; }
+  .compare__label--after { right: 0.75rem; }
   .compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
-  .compare__frame:has(input:focus-visible) { outline: 2px solid var(--text); outline-offset: 3px; }
-  .themes { margin: 32px 0 0; max-width: none; }
-  .shot figcaption { margin-top: 10px; font: 13px/1.5 var(--mono); color: var(--muted); }
-  table { width: 100%; margin: 32px 0 0; border-collapse: collapse; border-top: var(--rule) solid var(--text); }
-  th, td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
-  th { width: 14em; font-weight: 600; }
+  .compare__frame:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+  figcaption.tag { margin-top: 0.75rem; }
+
+  .support { align-items: center; row-gap: 1rem; padding-block: 2.5rem; }
+  .support__lead { display: flex; align-items: center; gap: 1rem; }
+  .support__cup { flex: none; }
+  .support__cup .heart { fill: var(--accent); }
+  .support p:not(.subtitle) { color: var(--muted); font-size: var(--t-small); }
+  .support .button { margin-top: 1rem; }
+
+  /* Jump links to each feature */
+  .index { display: grid; grid-template-columns: subgrid; margin-bottom: clamp(3rem, calc(4.5 * var(--vw)), 4rem); }
+  .index > li { grid-column: 1 / -1; }
+  .index a { display: block; height: 100%; padding-block: 0.9rem; border-top: 1px solid var(--line); text-decoration: none; }
+  .index a:hover strong { text-decoration: underline 2px var(--accent); text-underline-offset: 0.2em; }
+  .index strong { display: block; font-weight: 600; }
+  .index span { color: var(--muted); font-size: var(--t-small); }
+
+  .row__body ul:not(.chips) { padding-left: 1.1rem; color: var(--muted); font-size: var(--t-small); list-style: square; }
+  .row__body ul:not(.chips) > li + li { margin-top: 0.4rem; }
+  .row__body li::marker { color: var(--accent); }
+
+  .settings { row-gap: 2rem; align-items: start; }
+  .popup-shot img { width: min(100%, 18.75rem); }
+  table { width: 100%; border-collapse: collapse; font-size: var(--t-small); }
+  th, td { padding: 0.8rem 1rem 0.8rem 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+  tr:last-child > * { border-bottom: 1px solid var(--line); }
+  th { width: 10em; font-weight: 600; }
   td { color: var(--muted); }
+  .shot { margin-top: clamp(3rem, calc(4.5 * var(--vw)), 4rem); }
+  .languages { margin-top: 2rem; color: var(--muted); font-size: var(--t-small); }
 
-  .settings { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; margin-top: 32px; }
-  .settings table { margin-top: 0; }
-  .settings th { width: 10em; }
-  .popup-shot figcaption { margin-top: 10px; font: 13px/1.5 var(--mono); color: var(--muted); }
+  .install { row-gap: 2rem; }
+  .install p + p, .install p + ol, .install ol + p { margin-top: 1rem; }
+  .steps { counter-reset: step; }
+  .steps > li { position: relative; padding: 0 0 1rem 2.75rem; counter-increment: step; }
+  .steps > li::before { content: counter(step); position: absolute; top: 0; left: 0; width: 1.75rem; height: 1.75rem; background: var(--accent); color: var(--on-accent); font: 600 var(--t-tag)/1.75rem var(--mono); text-align: center; }
+  .note { margin-top: 1.5rem; padding-left: 1rem; border-left: 2px solid var(--accent); color: var(--muted); font-size: var(--t-small); }
 
-  @media (max-width: 900px) {
-    .settings { grid-template-columns: minmax(0, 1fr); }
+  .faq > li { row-gap: 0.5rem; padding-block: 1.5rem; }
+  .faq h3 { font-size: var(--t-card); font-weight: 650; line-height: 1.15; letter-spacing: -0.035em; text-wrap: balance; }
+
+  .privacy .sec-head { margin-bottom: 0; }
+
+  @media (min-width: 48rem) {
+    .index > li { grid-column: span 6; }
+    .shot { grid-column: span 6; }
   }
 
-  @media (max-width: 720px) {
-    th { width: auto; }
-    nav a.hide-sm { display: none; }
-    .feature { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-    figure { max-width: 282px; }
-    .support { grid-template-columns: auto minmax(0, 1fr); }
-    .support__btn { grid-column: 1 / -1; justify-self: start; }
+  @media (min-width: 62rem) {
+    .index > li { grid-column: span 4; }
+    .hero__text { grid-column: 7 / 12; margin-top: clamp(2.5rem, calc(5 * var(--vw)), 4.5rem); }
+    .support__lead { grid-column: 1 / 7; }
+    .support__text, .languages { grid-column: 7 / 12; }
+    .faq h3 { grid-column: 1 / 7; }
+  }
+
+  @media (max-width: 61.99rem) {
+    .hero__waves { top: 5rem; width: 90%; opacity: 0.7; }
+    th { width: 7.5em; }
   }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#top">
-      <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#c8f031"/><path d="M7 8h5v16H7z" fill="#111210" opacity=".45"/><path d="M14 8h11v9H14z" fill="#111210"/><path d="M14 19h11v5H14z" fill="#111210" opacity=".45"/></svg>
-      Restyle for Twitch
-    </a>
-    <nav aria-label="Main">
-      <a class="hide-sm" href="#features">Features</a>
-      <a class="hide-sm" href="#settings">Settings</a>
-      <a class="hide-sm" href="#install">Install</a>
-      <a class="hide-sm" href="#faq">FAQ</a>
-      <a href="https://github.com/corentin-gautier/restyle-for-twitch" rel="noopener" target="_blank">GitHub</a>
-    </nav>
-  </div>
+<header class="site-header grid grid--band" id="top">
+  <a class="wordmark" href="#top">
+    <span class="wordmark__mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="28" height="28"><path d="M7 8h5v16H7z" fill="currentColor" opacity=".45"/><path d="M14 8h11v9H14z" fill="currentColor"/><path d="M14 19h11v5H14z" fill="currentColor" opacity=".45"/></svg>
+    </span>
+    <span>Restyle for Twitch</span>
+  </a>
+  <nav aria-label="Main">
+    <ul class="nav">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#settings">Settings</a></li>
+      <li><a href="#install">Install</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </nav>
+  <a class="site-header__end small" href="https://github.com/corentin-gautier/restyle-for-twitch" rel="noopener" target="_blank">GitHub</a>
 </header>
 
-<main id="top">
-  <div class="wrap">
+<main id="content">
 
-    <div class="hero">
-      <h1><span class="kicker">Twitch theme extension for Chrome and Firefox</span> Twitch, with the noise turned <em>down</em></h1>
+  <section class="hero section grid">
+    <svg class="hero__waves" data-waves></svg>
+    <h1 class="hero__title display">
+      <small class="hero__kicker">Twitch theme extension for Chrome and Firefox</small>
+      <span>Twitch, with</span>
+      <span>the <span class="voice-design">noise</span></span>
+      <span>turned <span class="mark">down</span></span>
+    </h1>
+    <div class="hero__text">
       <p>Restyle for Twitch is a free Chrome and Firefox extension that quiets the busy parts of twitch.tv and gives the content more room. Nothing is added, and nothing works differently.</p>
-      <div class="actions">
-        <a class="btn primary" href="https://chromewebstore.google.com/detail/restyle-for-twitch/hecbaaniegkffdanpfelapppfnjlbfbl" rel="noopener" target="_blank">Add to Chrome</a>
-        <a class="btn primary" href="https://addons.mozilla.org/addon/restyle-for-twitch/" rel="noopener" target="_blank">Add to Firefox</a>
-        <a class="btn" href="https://github.com/corentin-gautier/restyle-for-twitch" rel="noopener" target="_blank">View on GitHub</a>
-      </div>
+      <p class="actions">
+        <a class="button" href="https://chromewebstore.google.com/detail/restyle-for-twitch/hecbaaniegkffdanpfelapppfnjlbfbl" rel="noopener" target="_blank">Add to Chrome</a>
+        <a class="button" href="https://addons.mozilla.org/addon/restyle-for-twitch/" rel="noopener" target="_blank">Add to Firefox</a>
+        <a class="button button--ghost" href="https://github.com/corentin-gautier/restyle-for-twitch" rel="noopener" target="_blank">View on GitHub</a>
+      </p>
     </div>
 
-    <figure class="shot compare" data-compare>
+    <figure class="compare" data-compare>
       <div class="compare__pages" role="group" aria-label="Page to compare">
         <button type="button" aria-pressed="true" data-page="home" data-label="the home page">Home</button>
         <button type="button" aria-pressed="false" data-page="browse" data-label="the Browse page">Browse</button>
         <button type="button" aria-pressed="false" data-page="channel" data-label="an offline channel">Channel</button>
         <button type="button" aria-pressed="false" data-page="video" data-label="a video and its chat replay">Video</button>
       </div>
-      <div class="compare__frame">
+      <div class="compare__frame frame">
         <img data-after src="home-after.webp" width="1700" height="956" fetchpriority="high" alt="Twitch with the Restyle for Twitch extension: the home page">
         <img data-before class="compare__before" src="home-before.webp" width="1700" height="956" alt="Twitch without the extension: the home page">
         <span class="compare__label compare__label--before" aria-hidden="true">Before</span>
@@ -253,43 +194,52 @@
         <span class="compare__handle" aria-hidden="true"></span>
         <input type="range" min="0" max="100" value="50" step="any" aria-label="Share of the image showing Twitch without the extension">
       </div>
-      <figcaption>Twitch without and with the extension, each page in a different theme. Pick a page, then drag the divider or use the arrow keys.</figcaption>
+      <figcaption class="tag">Twitch without and with the extension, each page in a different theme. Pick a page, then drag the divider or use the arrow keys.</figcaption>
     </figure>
+  </section>
 
-    <aside class="support" aria-label="Support the project">
-      <svg class="support__cup" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="currentColor" d="M2.5 5.5h15v7.5a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5z"/><path fill="none" stroke="currentColor" stroke-width="2" d="M17.5 8h1.25a2.75 2.75 0 0 1 0 5.5H17.5"/><path fill="#ff5e5b" d="M10 15c-2-1.3-3.6-2.7-3.6-4.4a1.9 1.9 0 0 1 3.6-.9 1.9 1.9 0 0 1 3.6.9c0 1.7-1.6 3.1-3.6 4.4z"/></svg>
-      <p><strong>Restyle for Twitch is free and open source.</strong> If it makes Twitch a nicer place for you, you can support its development with a coffee on Ko-fi.</p>
-      <a class="btn support__btn" href="https://ko-fi.com/corentingautier" rel="noopener" target="_blank">Support on Ko-fi</a>
-    </aside>
+  <aside class="support band grid grid--band" aria-label="Support the project">
+    <div class="support__lead">
+      <svg class="support__cup" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="currentColor" d="M2.5 5.5h15v7.5a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5z"/><path fill="none" stroke="currentColor" stroke-width="2" d="M17.5 8h1.25a2.75 2.75 0 0 1 0 5.5H17.5"/><path class="heart" d="M10 15c-2-1.3-3.6-2.7-3.6-4.4a1.9 1.9 0 0 1 3.6-.9 1.9 1.9 0 0 1 3.6.9c0 1.7-1.6 3.1-3.6 4.4z"/></svg>
+      <p class="subtitle">Restyle for Twitch is free and open source.</p>
+    </div>
+    <div class="support__text">
+      <p>If it makes Twitch a nicer place for you, you can support its development with a coffee on Ko-fi.</p>
+      <a class="button button--ghost" href="https://ko-fi.com/corentingautier" rel="noopener" target="_blank">Support on Ko-fi</a>
+    </div>
+  </aside>
 
-    <section id="features">
-      <h2>What Restyle for Twitch changes</h2>
+  <section id="features" class="section grid">
+    <div class="sec-head">
+      <h2 class="section-title">What Restyle for Twitch changes</h2>
       <p>It is a stylesheet laid over twitch.tv. Turn it off in one click and Twitch is back as it was.</p>
+    </div>
 
-      <ul class="index" style="margin-top: 32px">
-        <li><a href="#sidebar"><strong>Sidebar and top bar</strong><span>Smaller, quieter, stories off</span></a></li>
-        <li><a href="#pages"><strong>Home, Browse, Search</strong><span>Carousel off, clearer cards</span></a></li>
-        <li><a href="#channel"><strong>Channel pages</strong><span>Framed player, one column</span></a></li>
-        <li><a href="#chat"><strong>Chat</strong><span>Muted until hovered</span></a></li>
-        <li><a href="#menus"><strong>Menus and dialogs</strong><span>Flat, with borders</span></a></li>
-        <li><a href="#settings"><strong>Your settings</strong><span>Themes, colours, spacing, corners</span></a></li>
-      </ul>
+    <ul class="index">
+      <li><a href="#sidebar"><strong>Sidebar and top bar</strong><span>Smaller, quieter, stories off</span></a></li>
+      <li><a href="#pages"><strong>Home, Browse, Search</strong><span>Carousel off, clearer cards</span></a></li>
+      <li><a href="#channel"><strong>Channel pages</strong><span>Framed player, one column</span></a></li>
+      <li><a href="#chat"><strong>Chat</strong><span>Muted until hovered</span></a></li>
+      <li><a href="#menus"><strong>Menus and dialogs</strong><span>Flat, with borders</span></a></li>
+      <li><a href="#settings"><strong>Your settings</strong><span>Themes, colours, spacing, corners</span></a></li>
+    </ul>
 
-      <article class="feature text-only" id="sidebar">
-        <div>
-          <div class="tags"><span class="tag">Navigation</span></div>
-          <h3>A quieter Twitch sidebar and top bar</h3>
+    <ul class="rows">
+      <li id="sidebar">
+        <div class="row__head"><svg width="64" height="64" data-sign="triangle"></svg><h3 class="row__title">A quieter Twitch sidebar and top bar</h3></div>
+        <div class="row__body">
+          <ul class="chips"><li>Navigation</li></ul>
           <ul>
             <li>Smaller rows, small-caps section headers, viewer counts aligned to the right.</li>
             <li>No hover cards, no "For You" header, and stories hidden unless you turn them back on.</li>
             <li>More room in the top bar, a pill-shaped search field, dimmed icons.</li>
           </ul>
         </div>
-      </article>
-      <article class="feature text-only" id="pages">
-        <div>
-          <div class="tags"><span class="tag">Home</span><span class="tag">Browse</span><span class="tag">Search</span></div>
-          <h3>Cleaner Twitch pages, without the carousel</h3>
+      </li>
+      <li id="pages">
+        <div class="row__head"><svg width="64" height="64" data-sign="hexagon"></svg><h3 class="row__title">Cleaner Twitch pages, without the carousel</h3></div>
+        <div class="row__body">
+          <ul class="chips"><li>Home</li><li>Browse</li><li>Search</li></ul>
           <ul>
             <li>The autoplaying carousel is hidden on the home page, and its video paused. A setting brings it back, restyled like the cards under it.</li>
             <li>Large shelf titles, the same on the home page, channel pages and under a video.</li>
@@ -298,11 +248,11 @@
             <li>Hovering a card dims the ones around it, and video cards no longer play an animated preview.</li>
           </ul>
         </div>
-      </article>
-      <article class="feature text-only" id="channel">
-        <div>
-          <div class="tags"><span class="tag">Channel</span></div>
-          <h3>A framed Twitch player</h3>
+      </li>
+      <li id="channel">
+        <div class="row__head"><svg width="64" height="64" data-sign="diamond"></svg><h3 class="row__title">A framed Twitch player</h3></div>
+        <div class="row__body">
+          <ul class="chips"><li>Channel</li></ul>
           <ul>
             <li>The player is inset and rounded, with the stream information in a centred column below it.</li>
             <li>Offline channels, videos and clips follow the same column and the same cards.</li>
@@ -310,11 +260,11 @@
             <li>Team pages lose the full-page photo: a header with the team's logo, name and banner, the player, and the members in a panel on the right.</li>
           </ul>
         </div>
-      </article>
-      <article class="feature text-only" id="chat">
-        <div>
-          <div class="tags"><span class="tag">Chat</span></div>
-          <h3>A calmer Twitch chat</h3>
+      </li>
+      <li id="chat">
+        <div class="row__head"><svg width="64" height="64" data-sign="ripple"></svg><h3 class="row__title">A calmer Twitch chat</h3></div>
+        <div class="row__body">
+          <ul class="chips"><li>Chat</li></ul>
           <ul>
             <li>Muted messages that return to full contrast on hover, and a soft fade at the top.</li>
             <li>The gifter leaderboard above the messages is hidden.</li>
@@ -322,24 +272,33 @@
             <li>Its popups (emotes, cheers, rewards, drops, chat identity) share one framed style.</li>
           </ul>
         </div>
-      </article>
-      <article class="feature text-only" id="menus">
-        <div>
-          <div class="tags"><span class="tag">Menus</span><span class="tag">Dialogs</span></div>
-          <h3>Flat menus and dialogs</h3>
+      </li>
+      <li id="menus">
+        <div class="row__head"><svg width="64" height="64" data-sign="design"></svg><h3 class="row__title">Flat menus and dialogs</h3></div>
+        <div class="row__body">
+          <ul class="chips"><li>Menus</li><li>Dialogs</li></ul>
           <ul>
             <li>Borders instead of shadows, and a dimmed backdrop behind dialogs.</li>
             <li>Filter and sort menus share one row size and one inner margin.</li>
           </ul>
         </div>
-      </article>
-    </section>
+      </li>
+    </ul>
+  </section>
 
-    <section id="settings">
-      <h2>Themes, colours and settings</h2>
+  <div class="grid"><svg class="rule" data-rule></svg></div>
+
+  <section id="settings" class="section grid">
+    <div class="sec-head">
+      <h2 class="section-title">Themes, colours and settings</h2>
       <p>Click the extension's icon. Changes apply at once, without reloading the page.</p>
+    </div>
 
-      <div class="settings">
+    <div class="settings split">
+      <figure class="popup-shot">
+        <img class="frame" src="popup.png" width="300" height="837" loading="lazy" alt="The settings popup, with the Midnight theme selected among eight colour swatches.">
+        <figcaption class="tag">The settings popup, here with the Midnight theme.</figcaption>
+      </figure>
       <table>
         <tr><th scope="row">Enable on Twitch</th><td>Turns the whole restyle on or off.</td></tr>
         <tr><th scope="row">Spacing</th><td>Three densities: compact, airy, very airy.</td></tr>
@@ -355,81 +314,75 @@
         <tr><th scope="row">Player extensions</th><td>Shows the extensions a streamer lays over the video. On by default: turn it off when they get in the way of clicking the video or pressing Space to pause.</td></tr>
         <tr><th scope="row">Click to pause</th><td>A click on a live stream pauses it and a second one resumes it, as on a video. Off by default.</td></tr>
       </table>
-      <figure class="popup-shot">
-        <img src="popup.png" width="300" height="837" loading="lazy" alt="The settings popup, with the Midnight theme selected among eight colour swatches." />
-        <figcaption>The settings popup, here with the Midnight theme.</figcaption>
-      </figure>
+    </div>
+
+    <figure class="shot">
+      <img class="frame" src="floating.webp" width="1700" height="956" loading="lazy" alt="A live channel with Floating panels on: the top bar, the sidebar and the chat are rounded panels set apart from the window's edges and from the player.">
+      <figcaption class="tag">Floating panels: the top bar, the sidebar and the chat come off the window's edges.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img class="frame" src="themes.jpg" width="1280" height="800" loading="lazy" alt="The Browse page cut into diagonal bands, each in a different theme, from dark blue on the left to a light cream on the right.">
+      <figcaption class="tag">One page, several themes: each band shows the same Browse page in a different one.</figcaption>
+    </figure>
+    <p class="languages">The popup follows the browser's language: English, French, Spanish, Portuguese, German, Italian, Dutch, Polish, Turkish, Russian, Japanese, Korean and Chinese (simplified and traditional). Other languages get English.</p>
+  </section>
+
+  <section id="install" class="section band grid grid--band">
+    <div class="sec-head">
+      <h2 class="section-title">Install it on Chrome or Firefox</h2>
+      <p>From its store, which keeps it up to date, or by hand from a release.</p>
+    </div>
+
+    <div class="install split">
+      <div>
+        <p><strong>Chrome.</strong> Install it from the <a href="https://chromewebstore.google.com/detail/restyle-for-twitch/hecbaaniegkffdanpfelapppfnjlbfbl" rel="noopener" target="_blank">Chrome Web Store</a>. Requires Chrome 120 or later; Chrome keeps it up to date.</p>
+        <p>To install it by hand instead:</p>
+        <ol class="steps">
+          <li><p>Download <a href="https://github.com/corentin-gautier/restyle-for-twitch/releases/latest/download/restyle-for-twitch.zip" rel="noopener" target="_blank">restyle-for-twitch.zip</a> from the <a href="https://github.com/corentin-gautier/restyle-for-twitch/releases/latest" rel="noopener" target="_blank">latest release</a> and unzip it.</p></li>
+          <li><p>Open <code>chrome://extensions</code> and turn on <strong>Developer mode</strong>.</p></li>
+          <li><p>Click <strong>Load unpacked</strong> and select the unzipped folder. Keep that folder: Chrome loads the extension from it.</p></li>
+        </ol>
       </div>
-      <figure class="shot themes">
-        <img src="floating.webp" width="1700" height="956" loading="lazy" alt="A live channel with Floating panels on: the top bar, the sidebar and the chat are rounded panels set apart from the window's edges and from the player.">
-        <figcaption>Floating panels: the top bar, the sidebar and the chat come off the window's edges.</figcaption>
-      </figure>
-      <figure class="shot themes">
-        <img src="themes.jpg" width="1280" height="800" loading="lazy" alt="The Browse page cut into diagonal bands, each in a different theme, from dark blue on the left to a light cream on the right.">
-        <figcaption>One page, several themes: each band shows the same Browse page in a different one.</figcaption>
-      </figure>
-      <p>The popup follows the browser's language: English, French, Spanish, Portuguese, German, Italian, Dutch, Polish, Turkish, Russian, Japanese, Korean and Chinese (simplified and traditional). Other languages get English.</p>
-    </section>
+      <div>
+        <p><strong>Firefox.</strong> Install it from <a href="https://addons.mozilla.org/addon/restyle-for-twitch/" rel="noopener" target="_blank">Firefox Add-ons</a>. Requires Firefox 140 or later; Firefox keeps it up to date.</p>
+        <p>To try a release before it reaches Firefox Add-ons, load it for one session: download <a href="https://github.com/corentin-gautier/restyle-for-twitch/releases/latest/download/restyle-for-twitch-firefox.zip" rel="noopener" target="_blank">restyle-for-twitch-firefox.zip</a>, open <code>about:debugging#/runtime/this-firefox</code>, click <strong>Load Temporary Add-on</strong> and select the zip.</p>
+        <p class="note">Twitch changes its markup without notice, so an update on their side can break part of the restyle. If something looks wrong, <a href="https://github.com/corentin-gautier/restyle-for-twitch/issues" rel="noopener" target="_blank">open an issue</a> with a screenshot and the page's address.</p>
+      </div>
+    </div>
+  </section>
 
-    <section id="install">
-      <h2>Install it on Chrome or Firefox</h2>
-      <p><strong>Chrome.</strong> Install it from the <a href="https://chromewebstore.google.com/detail/restyle-for-twitch/hecbaaniegkffdanpfelapppfnjlbfbl" rel="noopener" target="_blank">Chrome Web Store</a>. Requires Chrome 120 or later; Chrome keeps it up to date.</p>
-
-      <p>To install it by hand instead:</p>
-
-      <ol class="steps">
-        <li>
-          <p>Download <a href="https://github.com/corentin-gautier/restyle-for-twitch/releases/latest/download/restyle-for-twitch.zip" rel="noopener" target="_blank">restyle-for-twitch.zip</a> from the <a href="https://github.com/corentin-gautier/restyle-for-twitch/releases/latest" rel="noopener" target="_blank">latest release</a> and unzip it.</p>
-        </li>
-        <li>
-          <p>Open <code>chrome://extensions</code> and turn on <strong>Developer mode</strong>.</p>
-        </li>
-        <li>
-          <p>Click <strong>Load unpacked</strong> and select the unzipped folder. Keep that folder: Chrome loads the extension from it.</p>
-        </li>
-      </ol>
-
-      <p><strong>Firefox.</strong> Install it from <a href="https://addons.mozilla.org/addon/restyle-for-twitch/" rel="noopener" target="_blank">Firefox Add-ons</a>. Requires Firefox 140 or later; Firefox keeps it up to date.</p>
-
-      <p>To try a release before it reaches Firefox Add-ons, load it for one session: download <a href="https://github.com/corentin-gautier/restyle-for-twitch/releases/latest/download/restyle-for-twitch-firefox.zip" rel="noopener" target="_blank">restyle-for-twitch-firefox.zip</a>, open <code>about:debugging#/runtime/this-firefox</code>, click <strong>Load Temporary Add-on</strong> and select the zip.</p>
-
-      <p class="note">Twitch changes its markup without notice, so an update on their side can break part of the restyle. If something looks wrong, <a href="https://github.com/corentin-gautier/restyle-for-twitch/issues" rel="noopener" target="_blank">open an issue</a> with a screenshot and the page's address.</p>
-    </section>
-
-    <section id="faq">
-      <h2>Questions</h2>
+  <section id="faq" class="section grid">
+    <div class="sec-head">
+      <h2 class="section-title">Questions</h2>
       <p>What people usually ask before installing it.</p>
-      <div class="faq">
-        <h3>How do I change the theme or colours on Twitch?</h3>
-        <p>Install the extension and click its icon. Pick one of the eight dark and light themes, or set your own accent and background colours. Channel colours can also take them from the channel you are watching. Changes apply without reloading the page.</p>
-        <h3>How do I hide the autoplaying carousel on the Twitch home page?</h3>
-        <p>With the extension on, the carousel is hidden and its video paused. A setting brings it back if you want it.</p>
-        <h3>Can I hide stories on Twitch?</h3>
-        <p>Yes, stories are hidden by default, in the sidebar and on Following. A setting shows them again.</p>
-        <h3>Is it free and safe to use?</h3>
-        <p>It is free and <a href="https://github.com/corentin-gautier/restyle-for-twitch" rel="noopener" target="_blank">open source</a>. It only runs on twitch.tv, collects nothing, and its one permission stores your settings.</p>
-        <h3>Does it block ads?</h3>
-        <p>No. It changes how Twitch looks, not how it works.</p>
-        <h3>Can I go back to the original Twitch design?</h3>
-        <p>Yes. Turn off "Enable on Twitch" in the popup and Twitch is back as it was.</p>
-      </div>
-    </section>
+    </div>
+    <ul class="rows faq">
+      <li><h3>How do I change the theme or colours on Twitch?</h3><div class="row__body"><p>Install the extension and click its icon. Pick one of the eight dark and light themes, or set your own accent and background colours. Channel colours can also take them from the channel you are watching. Changes apply without reloading the page.</p></div></li>
+      <li><h3>How do I hide the autoplaying carousel on the Twitch home page?</h3><div class="row__body"><p>With the extension on, the carousel is hidden and its video paused. A setting brings it back if you want it.</p></div></li>
+      <li><h3>Can I hide stories on Twitch?</h3><div class="row__body"><p>Yes, stories are hidden by default, in the sidebar and on Following. A setting shows them again.</p></div></li>
+      <li><h3>Is it free and safe to use?</h3><div class="row__body"><p>It is free and <a href="https://github.com/corentin-gautier/restyle-for-twitch" rel="noopener" target="_blank">open source</a>. It only runs on twitch.tv, collects nothing, and its one permission stores your settings.</p></div></li>
+      <li><h3>Does it block ads?</h3><div class="row__body"><p>No. It changes how Twitch looks, not how it works.</p></div></li>
+      <li><h3>Can I go back to the original Twitch design?</h3><div class="row__body"><p>Yes. Turn off "Enable on Twitch" in the popup and Twitch is back as it was.</p></div></li>
+    </ul>
+  </section>
 
-    <section id="privacy">
-      <h2>Privacy</h2>
+  <div class="grid"><svg class="rule" data-rule></svg></div>
+
+  <section id="privacy" class="privacy section grid">
+    <div class="sec-head">
+      <h2 class="section-title">Privacy</h2>
       <p>The extension only runs on twitch.tv. It collects nothing and sends nothing anywhere. Its one permission, <code>storage</code>, is used to remember your settings.</p>
-    </section>
+    </div>
+  </section>
 
-  </div>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>Restyle for Twitch, by <a href="https://corentingautier.dev/">Corentin Gautier</a>. An unofficial project, not affiliated with or endorsed by Twitch.</span>
-    <span><a href="https://github.com/corentin-gautier/restyle-for-twitch/blob/main/LICENSE" rel="noopener" target="_blank">License</a> · <a href="https://github.com/corentin-gautier/restyle-for-twitch/issues" rel="noopener" target="_blank">Report an issue</a> · <a href="https://ko-fi.com/corentingautier" rel="noopener" target="_blank">Support on Ko-fi</a></span>
-  </div>
+<footer class="site-footer grid">
+  <p>Restyle for Twitch, by <a href="https://corentingautier.dev/">Corentin Gautier</a>. An unofficial project, not affiliated with or endorsed by Twitch.</p>
+  <p><a href="https://github.com/corentin-gautier/restyle-for-twitch/blob/main/LICENSE" rel="noopener" target="_blank">License</a> · <a href="https://github.com/corentin-gautier/restyle-for-twitch/issues" rel="noopener" target="_blank">Report an issue</a> · <a href="https://ko-fi.com/corentingautier" rel="noopener" target="_blank">Support on Ko-fi</a></p>
 </footer>
 
+<script type="module" src="https://corentingautier.dev/design-system/lines.js"></script>
 <script>
   // Before/after slider: the range input laid over the image drives the reveal,
   // and the buttons above swap the pair of screenshots.

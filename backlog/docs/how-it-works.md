@@ -17,7 +17,7 @@ type: specification
 | `src/dev-reload.js` | Live reload, unpacked installs only |
 | `scripts/package.sh` | Store zips |
 | `scripts/check-selectors.mjs` | Selector shape check |
-| `docs/` | GitHub Pages site |
+| `docs/` | GitHub Pages site, see [Website](/documentation/7/website) |
 | `.github/workflows/release.yml` | Release on a `v*` tag |
 | `promo/` | GIFs, stills, post drafts; local only, not packaged |
 

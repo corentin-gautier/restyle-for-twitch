@@ -16,3 +16,4 @@ A Chrome and Firefox MV3 extension that layers one stylesheet over twitch.tv: qu
 - [How it works](/documentation/4/how-it-works): files, the stylesheet's layout, what `content.js` marks, the popup
 - [Stylesheet rules](/documentation/5/stylesheet-rules): selector conventions, tokens, performance rules and their check
 - [Build and release](/documentation/6/build-and-release): build, watch, live reload, packages, tags and store submission
+- [Website](/documentation/7/website): the project site in `docs/`, its styling on the shared design system

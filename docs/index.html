@@ -76,7 +76,7 @@
   .compare__label--after { right: 0.75rem; }
   .compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
   .compare__frame:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
-  figcaption.tag { margin-top: 0.75rem; }
+  figcaption[tag] { margin-top: 0.75rem; }
 
 
   /* Jump links to each feature */
@@ -133,7 +133,7 @@
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
 
-<header class="site-header grid grid--band" id="top">
+<header class="site-header" grid="band" id="top">
   <a class="wordmark" href="#top">
     <span class="wordmark__mark" aria-hidden="true">
       <svg viewBox="0 0 32 32" width="28" height="28"><path d="M7 8h5v16H7z" fill="currentColor" opacity=".45"/><path d="M14 8h11v9H14z" fill="currentColor"/><path d="M14 19h11v5H14z" fill="currentColor" opacity=".45"/></svg>
@@ -148,17 +148,17 @@
       <li><a href="#faq">FAQ</a></li>
     </ul>
   </nav>
-  <a class="site-header__end small" href="https://github.com/corentin-gautier/restyle-for-twitch" rel="noopener" target="_blank">GitHub</a>
+  <a class="site-header__end" small href="https://github.com/corentin-gautier/restyle-for-twitch" rel="noopener" target="_blank">GitHub</a>
 </header>
 
 <main id="content">
 
-  <section class="hero section grid">
-    <h1 class="hero__title display">
+  <section class="hero" grid section>
+    <h1 class="hero__title" display>
       <small class="hero__kicker">Twitch theme extension for Chrome and Firefox</small>
       <span>Twitch, with</span>
       <span>the noise</span>
-      <span>turned <span class="mark">down</span></span>
+      <span>turned <span mark>down</span></span>
     </h1>
     <svg class="hero__waves" data-waves="noise"></svg>
     <div class="hero__text">
@@ -185,12 +185,12 @@
         <span class="compare__handle" aria-hidden="true"></span>
         <input type="range" min="0" max="100" value="50" step="any" aria-label="Share of the image showing Twitch without the extension">
       </div>
-      <figcaption class="tag">Twitch without and with the extension, each page in a different theme. Pick a page, then drag the divider or use the arrow keys.</figcaption>
+      <figcaption tag>Twitch without and with the extension, each page in a different theme. Pick a page, then drag the divider or use the arrow keys.</figcaption>
     </figure>
   </section>
 
-  <aside class="support band grid grid--band" aria-label="Support the project">
-    <div class="support__lead"><svg class="support__cup" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="currentColor" d="M2.5 5.5h15v7.5a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5z"/><path fill="none" stroke="currentColor" stroke-width="2" d="M17.5 8h1.25a2.75 2.75 0 0 1 0 5.5H17.5"/><path fill="#ff5e5b" d="M10 15c-2-1.3-3.6-2.7-3.6-4.4a1.9 1.9 0 0 1 3.6-.9 1.9 1.9 0 0 1 3.6.9c0 1.7-1.6 3.1-3.6 4.4z"/></svg><p class="subtitle">Enjoying Restyle for Twitch?</p></div>
+  <aside class="support" grid="band" band aria-label="Support the project">
+    <div class="support__lead"><svg class="support__cup" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="currentColor" d="M2.5 5.5h15v7.5a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5z"/><path fill="none" stroke="currentColor" stroke-width="2" d="M17.5 8h1.25a2.75 2.75 0 0 1 0 5.5H17.5"/><path fill="#ff5e5b" d="M10 15c-2-1.3-3.6-2.7-3.6-4.4a1.9 1.9 0 0 1 3.6-.9 1.9 1.9 0 0 1 3.6.9c0 1.7-1.6 3.1-3.6 4.4z"/></svg><p subtitle>Enjoying Restyle for Twitch?</p></div>
     <div class="support__body">
       <p>Restyle for Twitch is free and open source. If it makes Twitch a nicer place for you, you can support its development with a coffee on Ko-fi. Thank you!</p>
       <a class="button" href="https://ko-fi.com/corentingautier" rel="noopener" target="_blank">Support me on Ko-fi →</a>
@@ -198,9 +198,9 @@
   </aside>
 
 
-  <section id="features" class="section grid">
+  <section id="features" grid section>
     <div class="sec-head">
-      <h2 class="section-title">What Restyle for Twitch changes</h2>
+      <h2 section-title>What Restyle for Twitch changes</h2>
       <p>It is a stylesheet laid over twitch.tv. Turn it off in one click and Twitch is back as it was.</p>
     </div>
 
@@ -275,18 +275,18 @@
     </ul>
   </section>
 
-  <div class="grid"><svg class="rule" data-rule></svg></div>
+  <div grid><svg class="rule" data-rule></svg></div>
 
-  <section id="settings" class="section grid">
+  <section id="settings" grid section>
     <div class="sec-head">
-      <h2 class="section-title">Themes, colours and settings</h2>
+      <h2 section-title>Themes, colours and settings</h2>
       <p>Click the extension's icon. Changes apply at once, without reloading the page.</p>
     </div>
 
     <div class="settings split">
       <figure class="popup-shot">
         <img class="frame" src="popup.png" width="300" height="837" loading="lazy" alt="The settings popup, with the Midnight theme selected among eight colour swatches.">
-        <figcaption class="tag">The settings popup, here with the Midnight theme.</figcaption>
+        <figcaption tag>The settings popup, here with the Midnight theme.</figcaption>
       </figure>
       <table>
         <tr><th scope="row">Enable on Twitch</th><td>Turns the whole restyle on or off.</td></tr>
@@ -307,18 +307,18 @@
 
     <figure class="shot">
       <img class="frame" src="floating.webp" width="1700" height="956" loading="lazy" alt="A live channel with Floating panels on: the top bar, the sidebar and the chat are rounded panels set apart from the window's edges and from the player.">
-      <figcaption class="tag">Floating panels: the top bar, the sidebar and the chat come off the window's edges.</figcaption>
+      <figcaption tag>Floating panels: the top bar, the sidebar and the chat come off the window's edges.</figcaption>
     </figure>
     <figure class="shot">
       <img class="frame" src="themes.jpg" width="1280" height="800" loading="lazy" alt="The Browse page cut into diagonal bands, each in a different theme, from dark blue on the left to a light cream on the right.">
-      <figcaption class="tag">One page, several themes: each band shows the same Browse page in a different one.</figcaption>
+      <figcaption tag>One page, several themes: each band shows the same Browse page in a different one.</figcaption>
     </figure>
     <p class="languages">The popup follows the browser's language: English, French, Spanish, Portuguese, German, Italian, Dutch, Polish, Turkish, Russian, Japanese, Korean and Chinese (simplified and traditional). Other languages get English.</p>
   </section>
 
-  <section id="install" class="section band grid grid--band">
+  <section id="install" grid="band" section band>
     <div class="sec-head">
-      <h2 class="section-title">Install it on Chrome or Firefox</h2>
+      <h2 section-title>Install it on Chrome or Firefox</h2>
       <p>From its store, which keeps it up to date, or by hand from a release.</p>
     </div>
 
@@ -340,9 +340,9 @@
     </div>
   </section>
 
-  <section id="faq" class="section grid">
+  <section id="faq" grid section>
     <div class="sec-head">
-      <h2 class="section-title">Questions</h2>
+      <h2 section-title>Questions</h2>
       <p>What people usually ask before installing it.</p>
     </div>
     <ul class="rows faq">
@@ -355,18 +355,18 @@
     </ul>
   </section>
 
-  <div class="grid"><svg class="rule" data-rule></svg></div>
+  <div grid><svg class="rule" data-rule></svg></div>
 
-  <section id="privacy" class="privacy section grid">
+  <section id="privacy" class="privacy" grid section>
     <div class="sec-head">
-      <h2 class="section-title">Privacy</h2>
+      <h2 section-title>Privacy</h2>
       <p>The extension only runs on twitch.tv. It collects nothing and sends nothing anywhere. Its one permission, <code>storage</code>, is used to remember your settings.</p>
     </div>
   </section>
 
 </main>
 
-<footer class="site-footer grid">
+<footer class="site-footer" grid>
   <p>Restyle for Twitch, by <a href="https://corentingautier.dev/">Corentin Gautier</a>. An unofficial project, not affiliated with or endorsed by Twitch.</p>
   <p><a href="https://github.com/corentin-gautier/restyle-for-twitch/blob/main/LICENSE" rel="noopener" target="_blank">License</a> · <a href="https://github.com/corentin-gautier/restyle-for-twitch/issues" rel="noopener" target="_blank">Report an issue</a> · <a href="https://ko-fi.com/corentingautier" rel="noopener" target="_blank">Support on Ko-fi</a></p>
 </footer>

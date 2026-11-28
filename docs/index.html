@@ -50,20 +50,11 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c8f031'/%3E%3Cpath d='M7 8h5v16H7z' fill='%23111110' opacity='.45'/%3E%3Cpath d='M14 8h11v9H14z' fill='%23111110'/%3E%3Cpath d='M14 19h11v5H14z' fill='%23111110' opacity='.45'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://corentingautier.dev/design-system/ds.css">
 <style>
-  /* This site's own pieces, on top of the design system (ds.css) */
-  main :not(pre) > code { padding: 0.1em 0.3em; border: 1px solid var(--line-strong); border-radius: 3px; overflow-wrap: anywhere; }
-
-  .hero { position: relative; padding-top: clamp(3rem, calc(6.7 * var(--vw)), 6rem); }
-  .hero__title { position: relative; }
-  .hero__title > span { display: block; }
-  .hero__kicker { display: block; margin-bottom: 1.25rem; color: var(--muted); font: var(--t-tag)/1.5 var(--mono); letter-spacing: 0.02em; }
-  .hero__text { position: relative; margin-top: 2rem; }
-  .actions { gap: 0.75rem; margin-top: 1.5rem; }
 
   /* Before/after slider */
   .compare { --pos: 50%; margin-top: clamp(3rem, calc(5 * var(--vw)), 4.5rem); }
   .compare__pages { gap: 0.375rem; margin-bottom: 0.75rem; }
-  .compare__pages button { padding: 0.45rem 0.6rem 0.4rem; border: 1px solid var(--line-strong); border-radius: 3px; background: none; color: var(--fg); font: 500 0.6875rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+  .compare__pages button { background: none; color: var(--fg); cursor: pointer; }
   .compare__pages button:hover { border-color: var(--accent); }
   .compare__pages button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
   .compare__frame { position: relative; overflow: hidden; }
@@ -71,21 +62,15 @@
   .compare__before { position: absolute; inset: 0; height: 100%; object-fit: cover; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
   .compare__handle { position: absolute; inset-block: 0; left: var(--pos); width: 2px; margin-left: -1px; background: var(--accent); pointer-events: none; }
   .compare__handle::after { content: "↔"; position: absolute; top: 50%; left: 50%; width: 2.25rem; height: 2.25rem; margin: -1.125rem 0 0 -1.125rem; background: var(--accent); color: var(--on-accent); font: 600 1rem/2.25rem var(--mono); text-align: center; }
-  .compare__label { position: absolute; top: 0.75rem; padding: 0.3rem 0.45rem 0.25rem; background: var(--accent); color: var(--on-accent); font: 500 0.6875rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; pointer-events: none; }
+  .compare__label { position: absolute; top: 0.75rem; border-color: var(--accent); background: var(--accent); color: var(--on-accent); pointer-events: none; }
   .compare__label--before { left: 0.75rem; }
   .compare__label--after { right: 0.75rem; }
   .compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
   .compare__frame:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
   figcaption[tag] { margin-top: 0.75rem; }
 
-
   /* Jump links to each feature */
-  .index { display: grid; grid-template-columns: subgrid; margin-bottom: clamp(3rem, calc(4.5 * var(--vw)), 4rem); }
-  .index > li { grid-column: 1 / -1; }
-  .index a { display: block; height: 100%; padding-block: 0.9rem; border-top: 1px solid var(--line); text-decoration: none; }
-  .index a:hover strong { text-decoration: underline 2px var(--accent); text-underline-offset: 0.2em; }
-  .index strong { display: block; font-weight: 600; }
-  .index span { color: var(--muted); font-size: var(--t-small); }
+  .index { margin-bottom: clamp(3rem, calc(4.5 * var(--vw)), 4rem); }
 
   .row__body ul:not(.chips) { padding-left: 1.1rem; color: var(--muted); font-size: var(--t-small); list-style: square; }
   .row__body ul:not(.chips) > li + li { margin-top: 0.4rem; }
@@ -103,10 +88,7 @@
 
   .install { row-gap: 2rem; }
   .install p + p, .install p + ol, .install ol + p { margin-top: 1rem; }
-  .steps { counter-reset: step; }
-  .steps > li { position: relative; padding: 0 0 1rem 2.75rem; counter-increment: step; }
-  .steps > li::before { content: counter(step); position: absolute; top: 0; left: 0; width: 1.75rem; height: 1.75rem; background: var(--accent); color: var(--on-accent); font: 600 var(--t-tag)/1.75rem var(--mono); text-align: center; }
-  .note { margin-top: 1.5rem; padding-left: 1rem; border-left: 2px solid var(--accent); color: var(--muted); font-size: var(--t-small); }
+  .note { margin-top: 1.5rem; }
 
   .faq > li { row-gap: 0.5rem; padding-block: 1.5rem; }
   .faq h3 { font-size: var(--t-card); font-weight: 650; line-height: 1.15; letter-spacing: -0.035em; text-wrap: balance; }
@@ -114,13 +96,10 @@
   .privacy .sec-head { margin-bottom: 0; }
 
   @media (min-width: 48rem) {
-    .index > li { grid-column: span 6; }
     .shot { grid-column: span 6; }
   }
 
   @media (min-width: 62rem) {
-    .index > li { grid-column: span 4; }
-    .hero__text { grid-column: 7 / 12; margin-top: clamp(2.5rem, calc(5 * var(--vw)), 4.5rem); }
     .languages { grid-column: 7 / 12; }
     .faq h3 { grid-column: 1 / 7; }
   }
@@ -155,7 +134,7 @@
 
   <section class="hero" grid section>
     <h1 class="hero__title" display>
-      <small class="hero__kicker">Twitch theme extension for Chrome and Firefox</small>
+      <small class="hero__kicker" tag>Twitch theme extension for Chrome and Firefox</small>
       <span>Twitch, with</span>
       <span>the noise</span>
       <span>turned <span mark>down</span></span>
@@ -172,16 +151,16 @@
 
     <figure class="compare" data-compare>
       <div class="compare__pages" flex="wrap" role="group" aria-label="Page to compare">
-        <button type="button" aria-pressed="true" data-page="home" data-label="the home page">Home</button>
-        <button type="button" aria-pressed="false" data-page="browse" data-label="the Browse page">Browse</button>
-        <button type="button" aria-pressed="false" data-page="channel" data-label="an offline channel">Channel</button>
-        <button type="button" aria-pressed="false" data-page="video" data-label="a video and its chat replay">Video</button>
+        <button type="button" chip aria-pressed="true" data-page="home" data-label="the home page">Home</button>
+        <button type="button" chip aria-pressed="false" data-page="browse" data-label="the Browse page">Browse</button>
+        <button type="button" chip aria-pressed="false" data-page="channel" data-label="an offline channel">Channel</button>
+        <button type="button" chip aria-pressed="false" data-page="video" data-label="a video and its chat replay">Video</button>
       </div>
       <div class="compare__frame frame">
         <img data-after src="home-after.webp" width="1700" height="956" fetchpriority="high" alt="Twitch with the Restyle for Twitch extension: the home page">
         <img data-before class="compare__before" src="home-before.webp" width="1700" height="956" alt="Twitch without the extension: the home page">
-        <span class="compare__label compare__label--before" aria-hidden="true">Before</span>
-        <span class="compare__label compare__label--after" aria-hidden="true">After</span>
+        <span class="compare__label compare__label--before" chip aria-hidden="true">Before</span>
+        <span class="compare__label compare__label--after" chip aria-hidden="true">After</span>
         <span class="compare__handle" aria-hidden="true"></span>
         <input type="range" min="0" max="100" value="50" step="any" aria-label="Share of the image showing Twitch without the extension">
       </div>
